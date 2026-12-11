@@ -2,6 +2,9 @@
 
 require 'sidekiq/web'
 Rails.application.routes.draw do
+  get  'verify', to: 'turnstile_challenges#new', as: :turnstile_challenge
+  post 'verify', to: 'turnstile_challenges#create'
+
   concern :oai_provider, BlacklightOaiProvider::Routes.new
 
   concern :range_searchable, BlacklightRangeLimit::Routes::RangeSearchable.new

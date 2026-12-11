@@ -125,3 +125,4 @@ end
 gem "blacklight_advanced_search"
 gem "blacklight_range_limit", "6.5.0"
 
+gem 'cloudflare-turnstile-rails'

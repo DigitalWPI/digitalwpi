@@ -12,6 +12,7 @@ class ApplicationController < ActionController::Base
 
   protect_from_forgery with: :exception
   skip_before_action :verify_authenticity_token, only: :saml
+  before_action :require_human_verification!
   private
 
     # override devise helper and route to CC.new when parameter is set
@@ -38,5 +39,19 @@ class ApplicationController < ActionController::Base
       payload[:request_id] = request.uuid
       payload[:user_agent] = request.user_agent
       payload[:xhr] = request.xhr? ? 'true' : 'false'
+    end
+
+    def require_human_verification!
+      return if user_signed_in?
+      return if turnstile_session_valid?
+
+      # Only store GET requests so we can safely redirect back to them
+      session[:return_to_after_turnstile] = request.fullpath if request.get?
+      redirect_to main_app.turnstile_challenge_path
+    end
+
+    def turnstile_session_valid?
+      verified_at = session[:turnstile_verified_at]
+      verified_at.present? && Time.zone.parse(verified_at) > 3.hours.ago
     end
 end

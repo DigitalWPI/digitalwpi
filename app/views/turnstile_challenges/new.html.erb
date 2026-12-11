@@ -1,0 +1,17 @@
+<div class="challenge-container">
+  <h2>Checking your browser before continuing...</h2>
+
+  <%= form_with url: turnstile_challenge_path, method: :post, id: "turnstile-challenge-form" do %>
+    <%= cloudflare_turnstile_tag data: { callback: "onTurnstileSuccess" } %>
+    <noscript>
+      <p>Please enable JavaScript to continue.</p>
+      <button type="submit">Continue</button>
+    </noscript>
+  <% end %>
+</div>
+
+<script>
+  function onTurnstileSuccess() {
+    document.getElementById("turnstile-challenge-form").submit();
+  }
+</script>

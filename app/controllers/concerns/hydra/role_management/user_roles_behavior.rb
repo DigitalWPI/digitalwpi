@@ -23,7 +23,8 @@ module Hydra
         # byebug
         authorize! :remove_user, @role
 
-        @role.users.delete(::User.find_by_user_key(params[:id].gsub('-dot-','.')))
+        #@role.users.delete(::User.find_by_user_key(params[:id].gsub('-dot-','.')))
+        @role.users.delete(::User.find(params[:id]))
         redirect_to role_management.role_path(@role)
       end
 
