@@ -54,4 +54,8 @@ class ApplicationController < ActionController::Base
       verified_at = session[:turnstile_verified_at]
       verified_at.present? && Time.zone.parse(verified_at) > 3.hours.ago
     end
+
+    def turnstile_unavailable(error)
+      redirect_to turnstile_error_path, alert: "We couldn't complete verification right now. Please try again."
+    end
 end

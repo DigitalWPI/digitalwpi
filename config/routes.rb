@@ -4,6 +4,7 @@ require 'sidekiq/web'
 Rails.application.routes.draw do
   get  'verify', to: 'turnstile_challenges#new', as: :turnstile_challenge
   post 'verify', to: 'turnstile_challenges#create'
+  get  'error', to: 'turnstile_challenges#error', as: :turnstile_error
 
   concern :oai_provider, BlacklightOaiProvider::Routes.new
 

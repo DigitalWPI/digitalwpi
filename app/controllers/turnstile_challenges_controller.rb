@@ -15,4 +15,12 @@ class TurnstileChallengesController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   end
+
+  def error
+    if flash[:alert].blank?
+      redirect_to root_path
+    else
+      render layout: 'turnstile'
+    end
+  end
 end
