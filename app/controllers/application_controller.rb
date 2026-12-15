@@ -13,6 +13,9 @@ class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception
   skip_before_action :verify_authenticity_token, only: :saml
   before_action :require_human_verification!
+
+  rescue_from Cloudflare::Turnstile::Rails::ConfigurationError, with: :turnstile_unavailable
+
   private
 
     # override devise helper and route to CC.new when parameter is set
